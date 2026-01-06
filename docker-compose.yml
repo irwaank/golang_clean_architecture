@@ -1,0 +1,40 @@
+services:
+  # Service Database
+  db:
+    image: postgres:15-alpine
+    container_name: go_clean_arch_db_container
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1rwanKurniad1
+      POSTGRES_DB: go_clean_arch_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Service Aplikasi Go (Mode Development)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev # <--- PENTING: Kita menyuruh docker pakai stage "dev"
+    container_name: go_clean_arch_app_container
+    restart: always
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app # Sync folder laptop ke container (agar hot-reload jalan)
+      - /app/tmp # Ignore folder tmp agar tidak conflict permission
+    environment:
+      - DB_HOST=db # Hostname sesuai nama service di atas
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASS=1rwanKurniad1
+      - DB_NAME=go_clean_arch_db
+      - SERVER_PORT=8080
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:

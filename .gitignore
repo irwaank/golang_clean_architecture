@@ -1,0 +1,52 @@
+# -----------------------------
+# 1. Binary & Build Artifacts
+# -----------------------------
+# Folder tmp (biasanya dipakai 'Air' untuk hot reload binary)
+tmp/
+# Binary hasil build manual (misal nama binarynya 'main' atau 'server')
+main
+server
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+# Folder output test coverage
+coverage.out
+
+# -----------------------------
+# 2. Dependency & Vendor
+# -----------------------------
+# Folder vendor (jika pakai 'go mod vendor', opsional untuk dicommit tapi biasanya di-ignore biar ringan)
+vendor/
+
+# -----------------------------
+# 3. Environment & Secrets (CRITICAL)
+# -----------------------------
+# Jangan pernah commit .env ke git!
+.env
+.env.local
+.env.*.local
+# Kecuali .env.example (sebagai template) boleh dicommit
+!.env.example
+
+# -----------------------------
+# 4. Editor / IDE Settings
+# -----------------------------
+# VSCode
+.vscode/
+!.vscode/extensions.json # Boleh dicommit jika ingin share rekomendasi extension
+*.code-workspace
+
+# JetBrains (GoLand)
+.idea/
+*.iml
+
+# MacOS System Files
+.DS_Store
+
+# -----------------------------
+# 5. Docker Specific
+# -----------------------------
+# Jika ada folder data postgres yang dimapping ke local (sesuai docker-compose volume kita)
+postgres_data/

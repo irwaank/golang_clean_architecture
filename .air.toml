@@ -1,0 +1,22 @@
+root = "."
+tmp_dir = "tmp"
+
+[build]
+  # Command untuk build binary
+  cmd = "go build -o ./tmp/main ./cmd/api"
+  # Lokasi binary hasil build
+  bin = "./tmp/main"
+  # File yang di-ignore (biar gak infinite loop)
+  exclude_dir = ["assets", "tmp", "vendor", "testdata"]
+  # Extension yang dipantau
+  include_ext = ["go", "tpl", "tmpl", "html", "env"]
+  # Delay (biar gak terlalu agresif saat save)
+  delay = 1000
+  # Stop jika ada error saat build
+  stop_on_error = true
+
+[log]
+  time = true
+
+[misc]
+  clean_on_exit = true
